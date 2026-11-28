@@ -15,7 +15,8 @@ const stats = loadStats()
 const epRecordEl = document.querySelector<HTMLElement>('#ep-record')
 const statLevelsEl = document.querySelector<HTMLElement>('#stat-levels')
 
-if (statLevelsEl) statLevelsEl.textContent = String(LEVELS.length + YL_LEVELS.length)
+// 第 01 期 1 个固定台 + 第 02 期 8 张地图 + 第 03/04 期关卡总数
+if (statLevelsEl) statLevelsEl.textContent = String(1 + 8 + LEVELS.length + YL_LEVELS.length)
 
 if (epRecordEl) {
   if (stats.plays > 0) {
@@ -55,6 +56,8 @@ if (dSummaryEl) {
 for (const node of document.querySelectorAll<HTMLElement>('#dliu-track .track03-node')) {
   const id = Number(node.dataset.level)
   if (!Number.isFinite(id)) continue
+  node.setAttribute('href', `./games/duiliu/index.html?level=${id}`)
+  node.removeAttribute('aria-disabled')
   const stars = dstars[id] ?? 0
   const starsEl = node.querySelector<HTMLElement>('[data-stars]')
   if (starsEl) starsEl.textContent = '★'.repeat(stars) + '☆'.repeat(Math.max(0, 3 - stars))
@@ -85,6 +88,8 @@ if (ySummaryEl) {
 for (const node of document.querySelectorAll<HTMLElement>('#yl-track .track03-node')) {
   const id = Number(node.dataset.level)
   if (!Number.isFinite(id)) continue
+  node.setAttribute('href', `./games/yangliu/index.html?level=${id}`)
+  node.removeAttribute('aria-disabled')
   const stars = ystars[id] ?? 0
   const starsEl = node.querySelector<HTMLElement>('[data-stars]')
   if (starsEl) starsEl.textContent = '★'.repeat(stars) + '☆'.repeat(Math.max(0, 3 - stars))

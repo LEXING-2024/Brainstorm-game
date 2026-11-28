@@ -8,7 +8,7 @@
     <title>脑洞大开小游戏 · 一期一个烧脑的脑洞，玩就完了</title>
     <meta
       name="description"
-      content="脑洞大开小游戏：每期一个脑洞，玩就完了。目前只开放第 01 期《高台一放》。第 02–06 期暂未开放。"
+      content="脑洞大开小游戏：每期一个脑洞，玩就完了。第 01–04 期现已开放，第 05–06 期暂未开放。"
     />
   </head>
   <body>
@@ -24,19 +24,19 @@
             <strong>小游戏</strong>
           </h1>
           <p class="lede">
-            每期一个脑洞，玩就完了。目前只开放第 01 期。<br />
-            放一件东西，看它走多远；第 02 期起全部先锁着，做出来再开门。
+            每期一个脑洞，玩就完了。第 01–04 期现已开放。<br />
+            放一件东西看它走多远，守一块无烟区，推一条烟道，再把气候推成你要的样子。
           </p>
           <div class="home-badges">
-            <span class="pill">仅第 01 期可玩</span>
+            <span class="pill">四期可玩</span>
             <span class="pill">3D 刚体 + 软体</span>
-            <span class="pill">其余期数暂未开放</span>
+            <span class="pill">2D 烟场 + 气候</span>
           </div>
 
           <div class="home-status" aria-label="合集进度">
-            <span><b>1</b>期可玩</span>
-            <span><b>1</b>个开放关卡</span>
-            <span><b>5</b>期暂未开放</span>
+            <span><b>4</b>期可玩</span>
+            <span><b id="stat-levels">29</b>个开放关卡</span>
+            <span><b>2</b>期暂未开放</span>
           </div>
         </header>
 
@@ -152,10 +152,10 @@
             </div>
           </article>
 
-          <article class="episode-card live is-soon" aria-disabled="true">
+          <article class="episode-card live">
             <div class="ep-top">
               <span class="ep-no">第 02 期</span>
-              <span class="ep-live is-soon"><i></i>暂未开放</span>
+              <span class="ep-live"><i></i>可玩</span>
             </div>
 
             <div class="ep-main">
@@ -175,8 +175,8 @@
                   <li>无倒计时释放</li>
                   <li>四种 AI 打法</li>
                 </ul>
-                <div class="ep-record">第 02 期暂未开放，入口先锁上。</div>
-                <span class="play-btn is-disabled" aria-disabled="true">暂未开放</span>
+                <div class="ep-record" id="ep2-record">还没有记录，去守第一块无烟区。</div>
+                <a class="play-btn" href="./games/wuyanqu/index.html">开始守 <span>→</span></a>
               </div>
 
               <div class="ep-art" aria-hidden="true">
@@ -311,92 +311,93 @@
             </div>
           </article>
 
-          <section class="track03 is-soon" aria-labelledby="track03-title" aria-disabled="true">
+          <section class="track03" aria-labelledby="track03-title">
             <div class="track03-head">
-              <div class="track03-kicker"><span class="track03-dot"></span>第 03 期 · 关卡制 <span class="track03-soon">暂未开放</span></div>
+              <div class="track03-kicker"><span class="track03-dot"></span>第 03 期 · 关卡制</div>
               <div class="track03-heading">
                 <h2 id="track03-title">对流烟道</h2>
                 <span class="track03-type">博弈类型 · 单人对系统 · 因果解谜</span>
               </div>
               <p>热源往上推，冷源往下压。十一条烟道，先布，再放。</p>
               <div class="track03-actions">
-                <span class="track03-count"><b>11</b><i>关 · 暂未开放</i></span>
-                <span class="track03-play is-disabled" aria-disabled="true">暂未开放</span>
+                <span class="track03-count"><b>11</b><i>关</i></span>
+                <span class="track03-count"><b id="dliu-stars">0</b><i>/33 星</i></span>
+                <a class="track03-play" href="./games/duiliu/index.html">开始第一关 <span>→</span></a>
               </div>
             </div>
 
             <nav class="track03-rail" id="dliu-track" aria-label="对流烟道十一关">
-              <a class="track03-node" data-level="1" aria-disabled="true">
+              <a class="track03-node" data-level="1" >
                 <span class="track03-no">01</span>
                 <span class="track03-diff starter">入门</span>
                 <span class="track03-name">低处的格子</span>
                 <span class="track03-tag">翻墙</span>
                 <span class="track03-stars" data-stars="1">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="2" aria-disabled="true">
+              <a class="track03-node" data-level="2" >
                 <span class="track03-no">02</span>
                 <span class="track03-diff easy">简单</span>
                 <span class="track03-name">窄缝</span>
                 <span class="track03-tag">挤过去</span>
                 <span class="track03-stars" data-stars="2">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="3" aria-disabled="true">
+              <a class="track03-node" data-level="3" >
                 <span class="track03-no">03</span>
                 <span class="track03-diff mid">进阶</span>
                 <span class="track03-name">高处不胜烟</span>
                 <span class="track03-tag">串联</span>
                 <span class="track03-stars" data-stars="3">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="4" aria-disabled="true">
+              <a class="track03-node" data-level="4" >
                 <span class="track03-no">04</span>
                 <span class="track03-diff hard">困难</span>
                 <span class="track03-name">两个出口</span>
                 <span class="track03-tag">取舍</span>
                 <span class="track03-stars" data-stars="4">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="5" aria-disabled="true">
+              <a class="track03-node" data-level="5" >
                 <span class="track03-no">05</span>
                 <span class="track03-diff hard">困难</span>
                 <span class="track03-name">红色陷阱</span>
                 <span class="track03-tag">别按错</span>
                 <span class="track03-stars" data-stars="5">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="6" aria-disabled="true">
+              <a class="track03-node" data-level="6" >
                 <span class="track03-no">06</span>
                 <span class="track03-diff expert">极难</span>
                 <span class="track03-name">烟道总复习</span>
                 <span class="track03-tag">综合</span>
                 <span class="track03-stars" data-stars="6">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="7" aria-disabled="true">
+              <a class="track03-node" data-level="7" >
                 <span class="track03-no">07</span>
                 <span class="track03-diff hell">地狱</span>
                 <span class="track03-name">地狱·逆流</span>
                 <span class="track03-tag">逆风</span>
                 <span class="track03-stars" data-stars="7">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="8" aria-disabled="true">
+              <a class="track03-node" data-level="8" >
                 <span class="track03-no">08</span>
                 <span class="track03-diff hell">地狱</span>
                 <span class="track03-name">地狱·终局</span>
                 <span class="track03-tag">极限</span>
                 <span class="track03-stars" data-stars="8">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="9" aria-disabled="true">
+              <a class="track03-node" data-level="9" >
                 <span class="track03-no">09</span>
                 <span class="track03-diff special">特殊</span>
                 <span class="track03-name">特殊·双生</span>
                 <span class="track03-tag">两条烟源</span>
                 <span class="track03-stars" data-stars="9">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="10" aria-disabled="true">
+              <a class="track03-node" data-level="10" >
                 <span class="track03-no">10</span>
                 <span class="track03-diff special">特殊</span>
                 <span class="track03-name">特殊·风口</span>
                 <span class="track03-tag">持续横风</span>
                 <span class="track03-stars" data-stars="10">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="11" aria-disabled="true">
+              <a class="track03-node" data-level="11" >
                 <span class="track03-no">11</span>
                 <span class="track03-diff special">特殊</span>
                 <span class="track03-name">特殊·三塔</span>
@@ -406,84 +407,85 @@
             </nav>
 
             <div class="track03-foot">
-              <span>第 03 期暂未开放，十一条烟道先锁着。</span>
+              <span id="dliu-summary">十一条烟道，等你一条一条点亮。</span>
               <span class="track03-line"></span>
-              <span class="track03-hint">入口暂未开放 · 上线后再开第一关</span>
+              <span class="track03-hint">已开放 · 从第一关开始，逐关解锁</span>
             </div>
           </section>
 
-          <section class="track03 track04 is-soon" aria-labelledby="track04-title" aria-disabled="true">
+          <section class="track03 track04" aria-labelledby="track04-title">
             <div class="track03-head">
-              <div class="track03-kicker"><span class="track03-dot"></span>第 04 期 · 气候推演 <span class="track03-soon">暂未开放</span></div>
+              <div class="track03-kicker"><span class="track03-dot"></span>第 04 期 · 气候推演</div>
               <div class="track03-heading">
                 <h2 id="track04-title">洋流推演</h2>
                 <span class="track03-type track03-type--cyan">博弈类型 · 单人对系统 · 气候推演</span>
               </div>
               <p>暖流生云，寒流造盖，风机搬云，山脊分雨。九块大陆，每局二十秒，把气候推成你要的样子。</p>
               <div class="track03-actions">
-                <span class="track03-count"><b>9</b><i>关 · 暂未开放</i></span>
-                <span class="track03-play is-disabled" aria-disabled="true">暂未开放</span>
+                <span class="track03-count"><b>9</b><i>关</i></span>
+                <span class="track03-count"><b id="yl-stars">0</b><i>/27 星</i></span>
+                <a class="track03-play" href="./games/yangliu/index.html">开始第一关 <span>→</span></a>
               </div>
             </div>
 
             <nav class="track03-rail" id="yl-track" aria-label="洋流推演九关">
-              <a class="track03-node" data-level="1" aria-disabled="true">
+              <a class="track03-node" data-level="1" >
                 <span class="track03-no">01</span>
                 <span class="track03-diff starter">入门</span>
                 <span class="track03-name">让沙漠哭泣</span>
                 <span class="track03-tag">第一场雨</span>
                 <span class="track03-stars" data-stars="1">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="2" aria-disabled="true">
+              <a class="track03-node" data-level="2" >
                 <span class="track03-no">02</span>
                 <span class="track03-diff easy">简单</span>
                 <span class="track03-name">不冻港</span>
                 <span class="track03-tag">暖流加温</span>
                 <span class="track03-stars" data-stars="2">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="3" aria-disabled="true">
+              <a class="track03-node" data-level="3" >
                 <span class="track03-no">03</span>
                 <span class="track03-diff mid">进阶</span>
                 <span class="track03-name">葡萄园焚风</span>
                 <span class="track03-tag">一山两面</span>
                 <span class="track03-stars" data-stars="3">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="4" aria-disabled="true">
+              <a class="track03-node" data-level="4" >
                 <span class="track03-no">04</span>
                 <span class="track03-diff hard">困难</span>
                 <span class="track03-name">冰火两重天</span>
                 <span class="track03-tag">岛的两岸</span>
                 <span class="track03-stars" data-stars="4">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="5" aria-disabled="true">
+              <a class="track03-node" data-level="5" >
                 <span class="track03-no">05</span>
                 <span class="track03-diff hard">困难</span>
                 <span class="track03-name">内陆盆地</span>
                 <span class="track03-tag">二次抬升</span>
                 <span class="track03-stars" data-stars="5">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="6" aria-disabled="true">
+              <a class="track03-node" data-level="6" >
                 <span class="track03-no">06</span>
                 <span class="track03-diff expert">极难</span>
                 <span class="track03-name">寒流刹车</span>
                 <span class="track03-tag">别刹死</span>
                 <span class="track03-stars" data-stars="6">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="7" aria-disabled="true">
+              <a class="track03-node" data-level="7" >
                 <span class="track03-no">07</span>
                 <span class="track03-diff expert">极难</span>
                 <span class="track03-name">背风谷</span>
                 <span class="track03-tag">谷底回马枪</span>
                 <span class="track03-stars" data-stars="7">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="8" aria-disabled="true">
+              <a class="track03-node" data-level="8" >
                 <span class="track03-no">08</span>
                 <span class="track03-diff hell">地狱</span>
                 <span class="track03-name">无风带</span>
                 <span class="track03-tag">自己造风</span>
                 <span class="track03-stars" data-stars="8">☆☆☆</span>
               </a>
-              <a class="track03-node" data-level="9" aria-disabled="true">
+              <a class="track03-node" data-level="9" >
                 <span class="track03-no">09</span>
                 <span class="track03-diff special">终局</span>
                 <span class="track03-name">三气候</span>
@@ -493,9 +495,9 @@
             </nav>
 
             <div class="track03-foot">
-              <span>第 04 期暂未开放，九块大陆先锁着。</span>
+              <span id="yl-summary">九块大陆，等你一块一块推演。</span>
               <span class="track03-line"></span>
-              <span class="track03-hint">入口暂未开放 · 上线后再开剖面</span>
+              <span class="track03-hint">已开放 · 从第一关开始，逐关解锁</span>
             </div>
           </section>
 
