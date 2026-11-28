@@ -101,9 +101,9 @@ export function decide(rng: RNG, intel: Intel, belief: Belief): Decision {
     return { item: bottom, mood: 'sacrifice', bias: 0.32, thought: '只有上马能赢，不值得，送一局' }
   }
 
-  // ⑥ 没得挑：上马或者赌一把最弱的
+  // ⑥ 没得挑：上马或者搏一把最弱的
   if (pool.length >= 5 && rng.chance(AI.whimsyChance)) {
-    return { item: bottom, mood: 'gamble', bias: 0.22, thought: '赌一手，说不定你也失误' }
+    return { item: bottom, mood: 'gamble', bias: 0.22, thought: '搏一手，说不定你也失误' }
   }
   return { item: top, mood: 'all-in', bias: -0.14, thought: '拿上马压你，稳一点' }
 }

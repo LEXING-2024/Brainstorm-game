@@ -497,7 +497,7 @@ const PERSONAS: Record<Persona, string> = {
   rush: '激进 · 单门烟囱',
   guard: '保守 · 封门守家',
   balance: '均衡 · 双门对冲',
-  gambler: '赌狗 · 吸门口',
+  gambler: '冒险型 · 吸门口',
 }
 
 interface Plan {

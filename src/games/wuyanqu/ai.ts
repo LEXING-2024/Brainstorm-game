@@ -1,5 +1,5 @@
 /**
- * AI 的四种赌法与三档手抖。
+ * AI 的四种打法与三档手抖。
  * 关键不是「聪明」，而是「有立场」：每种性格都能被另一种布置针对。
  */
 import { DIFFICULTY, MAP, NO_SMOKE, type Difficulty, type PersonaId } from './config'
@@ -52,7 +52,7 @@ const TEMPLATES: Record<PersonaId, Template> = {
     boardDoor: 1,
     exhaust: [100, 500, 0],
   },
-  // 两门都赌，无烟区不设防
+  // 两门都放，无烟区不设防
   gambler: {
     sources: [
       [450, 300],
@@ -126,7 +126,7 @@ export function planAi({ difficulty, history, rng }: AiOptions): AiPlan {
   } else if (persona === 'guard' && history.lastDoor >= 0 && rng.chance(0.7)) {
     flip = history.lastDoor === 1
   } else if (persona === 'rush' && history.doors.length >= 2) {
-    // 赌狗式记性：最近两局都走一个门，就押另一个
+    // 冒险式记性：最近两局都走一个门，就猜另一个
     const a = history.doors[history.doors.length - 1]
     const b = history.doors[history.doors.length - 2]
     if (a === b) flip = a === 0
@@ -232,19 +232,19 @@ function mindText(persona: PersonaId, flip: boolean, history: AiHistory, difficu
     if (last) {
       return difficulty === 'hard'
         ? `你上一局从 ${last} 号门走。烟源和风扇还是朝那边，挡板我堵无烟区入口。`
-        : `我赌你还会走 ${last} 号门；挡板先堵无烟区主入口，回风缝留一口。`
+        : `我猜你还会走 ${last} 号门；挡板先堵无烟区主入口，回风缝留一口。`
     }
     return `挡板堵无烟区主入口，回风缝留一口；你从门里灌进来，也得先过吸风机。`
   }
   if (persona === 'rush') {
     const push = flip ? 2 : 1
-    return `两个烟源全怼 ${push} 号门，挡板封另一个门。无烟区只留吸风机，赌你灌不进来。`
+    return `两个烟源全怼 ${push} 号门，挡板封另一个门。无烟区只留吸风机，猜你灌不进来。`
   }
   if (persona === 'balance') {
     const seal = flip ? 1 : 2
     return `风扇在无烟区里朝入口吹风帘，挡板封 ${seal} 号门。你封哪边，我都还有另一边。`
   }
-  // 赌狗：挡板和吸风机都押门，无烟区不设防
+  // 冒险型：挡板和吸风机都放在门口，无烟区不设防
   const suck = flip ? 1 : 2
-  return `吸风机贴 ${suck} 号门，挡板封 ${3 - suck} 号门。无烟区空着，赌你打不进来。`
+  return `吸风机贴 ${suck} 号门，挡板封 ${3 - suck} 号门。无烟区空着，看你打不打得进来。`
 }

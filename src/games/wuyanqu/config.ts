@@ -215,7 +215,7 @@ export type PersonaId = 'rush' | 'guard' | 'balance' | 'gambler'
 export const PERSONA: Record<PersonaId, { name: string; tag: string; mind: string }> = {
   rush: {
     name: '激进 · 双门灌烟',
-    tag: '两个烟源怼门，赌你无烟区漏气',
+    tag: '两个烟源怼门，猜你无烟区漏气',
     mind: '我把烟全往门里灌，自己的无烟区交给吸风机。你守不住入口，这局就是我的。',
   },
   guard: {
@@ -229,9 +229,9 @@ export const PERSONA: Record<PersonaId, { name: string; tag: string; mind: strin
     mind: '风扇在无烟区里朝入口吹，做一道风帘。你从门口灌进来，也得先过这道风。',
   },
   gambler: {
-    name: '赌狗 · 空区',
-    tag: '两门都赌，无烟区不设防',
-    mind: '挡板和吸风机全押在门上。无烟区？赌你打不进来。',
+    name: '冒险型 · 空区',
+    tag: '两门都放，无烟区不设防',
+    mind: '挡板和吸风机都放在门上。无烟区？看你打不打得进来。',
   },
 }
 
