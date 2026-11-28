@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>高台一放 · 脑洞大开小游戏</title>
+    <meta
+      name="description"
+      content="第 01 期《高台一放》：把生活物品放上高台，台板瞬间打开，让它自由落体再顺着弯道滑远。玩家 vs AI，真实 3D 刚体物理。"
+    />
+  </head>
+  <body>
+    <div class="game-app" id="app" data-phase="select">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="brand-back" href="../../index.html"><span>←</span> 合集</a>
+          <div class="brand-title">
+            <span class="episode-tag">第 01 期</span>
+            <h1>高台一放</h1>
+            <p>放上去，松手，看它走多远。</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-help" class="chip-btn" type="button">玩法 / 物品</button>
+          <button id="btn-sound" class="chip-btn" type="button">音效 · 开</button>
+        </div>
+      </header>
+
+      <section class="scoreboard">
+        <div class="score-card ai">
+          <div class="score-head">
+            <div class="score-id">
+              <span class="who">AI</span>
+              <span class="item-name" id="ai-item">？？</span>
+            </div>
+            <strong class="distance" id="ai-distance">0.00 m</strong>
+          </div>
+          <div class="score-meta" id="ai-meta">等待开局</div>
+        </div>
+
+        <div class="score-vs">
+          <span class="vs-badge">VS</span>
+          <b class="vs-score" id="series-score">0 : 0</b>
+          <i class="vs-round" id="series-line">第 1 局</i>
+          <em class="vs-target" id="series-target">21局11胜</em>
+        </div>
+
+        <div class="score-card player">
+          <div class="score-head">
+            <div class="score-id">
+              <span class="who">你</span>
+              <span class="item-name" id="player-item">—</span>
+            </div>
+            <strong class="distance" id="player-distance">0.00 m</strong>
+          </div>
+          <div class="score-meta" id="player-meta">选个物品</div>
+        </div>
+
+        <section class="hand-row" aria-label="对方物品公开记录">
+          <div class="hand-line" id="line-used" hidden>
+            <span class="hand-tag">AI 已出</span>
+            <div class="hand-chips" id="ai-hand-used"><i class="hand-empty">还没出手</i></div>
+          </div>
+          <div class="hand-line" id="line-left">
+            <span class="hand-tag dim">还剩</span>
+            <b class="hand-count" id="ai-hand-count">20</b>
+            <span class="hand-unit">件</span>
+            <div class="hand-chips dim" id="ai-hand-left"></div>
+          </div>
+        </section>
+      </section>
+
+      <main class="stage-wrap">
+        <canvas id="stage" aria-label="高台一放游戏画面"></canvas>
+        <div class="phase-tip" id="phase-tip">先选一个生活物品</div>
+        <div class="countdown" id="countdown" hidden>预备</div>
+        <div class="slowmo" id="slowmo" hidden>
+          <b>慢动作</b>
+          <span>关键落地</span>
+          <button class="skip-btn" id="btn-skip" type="button">跳过</button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </main>
+
+      <footer class="dock">
+        <div class="dock-view" data-view="select">
+          <div class="dock-head">
+            <div>
+              <h2>选一个生活物品</h2>
+              <p>21 件物品，放一件少一件。摩擦、弹性、重心都不一样，选完还能调方向。</p>
+            </div>
+            <button id="btn-random" class="chip-btn" type="button">随机一个</button>
+          </div>
+          <div class="item-list" id="item-list"></div>
+        </div>
+
+        <div class="dock-view" data-view="place" hidden>
+          <div class="place-summary">
+            <canvas class="place-thumb" id="place-thumb" width="76" height="76"></canvas>
+            <div>
+              <h2><span id="place-item-name">—</span><em id="place-item-cat"></em></h2>
+              <p id="place-hint">拖动摆位，落点决定掉进弯道的角度。</p>
+              <div class="place-traits" id="place-traits"></div>
+            </div>
+          </div>
+
+          <div class="place-controls">
+            <div class="control-row">
+              <span class="control-label">落点</span>
+              <button class="step-btn" id="btn-nudge-left" type="button" aria-label="向左移">◀</button>
+              <button class="step-btn" id="btn-nudge-right" type="button" aria-label="向右移">▶</button>
+              <button class="step-btn" id="btn-nudge-in" type="button" aria-label="向里移">▲</button>
+              <button class="step-btn" id="btn-nudge-out" type="button" aria-label="向外移">▼</button>
+              <span class="control-value" id="position-value">0.00 · 0.00</span>
+            </div>
+            <div class="control-row">
+              <span class="control-label">角度</span>
+              <div class="rot-group">
+                <label class="rot-cell"><i>朝向</i><input id="rot-yaw" type="range" min="0" max="360" step="1" value="0" /><b id="rot-yaw-value">0°</b></label>
+                <label class="rot-cell"><i>俯仰</i><input id="rot-pitch" type="range" min="-89" max="89" step="1" value="0" /><b id="rot-pitch-value">0°</b></label>
+                <label class="rot-cell"><i>翻滚</i><input id="rot-roll" type="range" min="-89" max="89" step="1" value="0" /><b id="rot-roll-value">0°</b></label>
+              </div>
+              <button class="step-btn wide" id="btn-angle-reset" type="button">归零</button>
+            </div>
+            <p class="control-note">台面上任意落点 · 拖两根轴：X 沿赛道 · Z 横向；三个角度都能转，别怕摆歪</p>
+          </div>
+
+          <div class="place-actions">
+            <button id="btn-back-select" class="ghost-btn" type="button">换物品</button>
+            <button id="btn-start" class="primary-btn big" type="button">松手，开始</button>
+          </div>
+        </div>
+
+        <div class="dock-view" data-view="race" hidden>
+          <div class="race-note">
+            <span class="live-dot"></span>
+            <p>物理接管中 · 两条赛道同一套规则</p>
+          </div>
+          <div class="race-legend">
+            <span><i class="dot ai"></i>AI 上赛道</span>
+            <span><i class="dot me"></i>你 下赛道</span>
+          </div>
+        </div>
+      </footer>
+
+      <div class="result-overlay" id="result" hidden>
+        <div class="result-card">
+          <div class="result-ribbon">第 01 期 · 高台一放</div>
+          <h2 class="result-title win" id="result-title">你赢了</h2>
+          <p class="result-sub" id="result-sub"></p>
+          <div class="result-series" id="result-series"></div>
+          <div class="result-compare" id="result-compare"></div>
+          <p class="commentary" id="commentary"></p>
+          <p class="ai-reason" id="ai-mind" hidden></p>
+          <div class="result-achievements" id="result-achievements" hidden></div>
+          <div class="result-actions">
+            <button id="btn-again" class="primary-btn" type="button">下一局</button>
+            <button id="btn-change" class="ghost-btn" type="button">重新开赛</button>
+            <button id="btn-share" class="ghost-btn" type="button">分享</button>
+          </div>
+          <p class="result-foot">21局11胜，同一套物理，愿赌服输。</p>
+        </div>
+      </div>
+
+      <div class="help-overlay" id="help" hidden>
+        <div class="help-card">
+          <header>
+            <h2>怎么玩《高台一放》</h2>
+            <button id="btn-help-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+          </header>
+          <div id="help-rules"></div>
+          <h3>21 件生活物品</h3>
+          <p class="help-legend">滚 = 能滚多远 · 弹 = 弹性 · 摩 = 抓地力 · 稳 = 不容易翻 · 风 = 怕风程度</p>
+          <div class="help-items" id="help-items"></div>
+          <h3>成就</h3>
+          <ul class="help-achievements" id="help-achievements"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

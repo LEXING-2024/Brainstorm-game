@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>洋流推演 · 第 04 期 · 脑洞大开</title>
+    <meta name="description" content="暖流、寒流、风机、地形：用一局二十秒，把一块大陆的气候推演成你想要的样子。" />
+    <link rel="stylesheet" href="../../src/styles/theme.css" />
+    <link rel="stylesheet" href="./game.css" />
+  </head>
+  <body class="yl-body">
+    <div class="yl-shell">
+      <header class="yl-head">
+        <a class="yl-brand" href="../../index.html" title="回到脑洞大开">
+          <span class="yl-brand-num">04</span>
+          <span class="yl-brand-name">洋流推演</span>
+          <span class="yl-brand-sub">CLIMATE CURRENT</span>
+        </a>
+        <div class="yl-head-right">
+          <button id="btn-map" class="yl-chip" type="button">关卡地图</button>
+          <button id="btn-help" class="yl-icon" type="button" title="玩法说明">?</button>
+          <button id="btn-sound" class="yl-icon" type="button" title="声音">♪</button>
+        </div>
+      </header>
+
+      <main class="yl-main">
+        <section class="yl-stage-wrap" id="stage-wrap">
+          <canvas id="stage" aria-label="洋流推演剖面"></canvas>
+
+          <div class="yl-hud">
+            <div class="yl-hud-level">
+              <em id="hud-num">01</em>
+              <div>
+                <strong id="hud-name">让沙漠哭泣</strong>
+                <span id="hud-tag"></span>
+              </div>
+            </div>
+            <div class="yl-hud-score">
+              <small>实时得分</small>
+              <b id="hud-score">0</b>
+              <span id="hud-score-max">/ 100</span>
+            </div>
+          </div>
+
+          <div class="yl-clock" id="clock">
+            <div class="yl-clock-track"><i id="clock-fill"></i></div>
+            <span id="clock-label">20.0s</span>
+          </div>
+
+          <div class="yl-count" id="countdown">
+            <em>3</em>
+            <small>准备释放</small>
+          </div>
+
+          <div class="yl-slow" id="slowmo">慢动作 · 看云落点</div>
+          <div class="yl-toast" id="toast"></div>
+
+          <div class="yl-overlay yl-intro" id="intro">
+            <article class="yl-card yl-intro-card">
+              <div class="yl-intro-head">
+                <em id="intro-num">01</em>
+                <div>
+                  <small>第 04 期 · 洋流推演</small>
+                  <h1 id="intro-name">让沙漠哭泣</h1>
+                  <p id="intro-tag"></p>
+                </div>
+              </div>
+              <p class="yl-intro-brief" id="intro-brief"></p>
+              <div class="yl-intro-lesson">
+                <span>本关要学的</span>
+                <p id="intro-lesson"></p>
+              </div>
+              <div class="yl-intro-foot">
+                <div class="yl-intro-grants">
+                  <span>本关给件</span>
+                  <b id="intro-grants"></b>
+                </div>
+                <button id="btn-intro-start" class="yl-btn primary" type="button">开始布置</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="yl-overlay yl-result" id="result">
+            <article class="yl-card yl-result-card">
+              <div class="yl-result-head">
+                <div>
+                  <small id="res-level">01 · 让沙漠哭泣</small>
+                  <h2 id="res-headline">气候按剧本走</h2>
+                  <p id="res-comment"></p>
+                </div>
+                <div class="yl-result-stars" id="res-stars"></div>
+              </div>
+              <div class="yl-result-score">
+                <b id="res-score">0</b>
+                <span id="res-score-max">/ 44 ★</span>
+              </div>
+              <div class="yl-result-body">
+                <div class="yl-res-zones" id="res-zones"></div>
+                <figure class="yl-res-shot">
+                  <img id="res-shot" alt="本局气候剖面" />
+                  <figcaption id="res-eff"></figcaption>
+                </figure>
+              </div>
+              <div class="yl-res-badges empty" id="res-badges"></div>
+              <div class="yl-result-actions">
+                <button id="btn-retry" class="yl-btn ghost" type="button">再推一次</button>
+                <button id="btn-result-map" class="yl-btn ghost" type="button">关卡地图</button>
+                <button id="btn-next" class="yl-btn primary" type="button">下一关 →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="yl-overlay yl-map" id="map">
+            <article class="yl-card yl-map-panel">
+              <div class="yl-map-head">
+                <div>
+                  <small>第 04 期 · 洋流推演</small>
+                  <h2>九块大陆，九种气候</h2>
+                  <p>暖流生云，寒流造盖，风机搬云，山脊分雨。每一关都只给你刚刚够用的东西。</p>
+                </div>
+                <div class="yl-map-total" id="map-total">0 / 27 星</div>
+              </div>
+              <div class="yl-map-grid" id="map-grid"></div>
+              <div class="yl-map-foot">
+                <span>★ 评分来自目标区的水汽与温度，不是雨下得越多越好。</span>
+                <button id="btn-map-close" class="yl-btn ghost" type="button">回到当前关卡</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="yl-overlay yl-help" id="help">
+            <article class="yl-card yl-help-card">
+              <div class="yl-help-head">
+                <small>操作手册</small>
+                <h2>把云送到该下雨的地方</h2>
+              </div>
+              <div class="yl-help-grid">
+                <section>
+                  <h3>01 · 物理</h3>
+                  <p>暖流把海水加热，水汽上升成云；寒流把海面压冷，头顶扣一层逆温盖。风把云带走，山坡把云抬起，抬升越强雨越大；云翻过山脊下沉，就会变干变热。</p>
+                </section>
+                <section>
+                  <h3>02 · 目标</h3>
+                  <p>目标区要的是“气候”，不是“雨量”。雨太少是沙漠，太多是沼泽；温度也一样。结算看目标区平均水汽 / 温度落在理想区间的程度。</p>
+                </section>
+                <section>
+                  <h3>03 · 操作</h3>
+                  <p>点道具槽，把幽灵拖到合法位置点击放置。拖动已放的道具可改位置；R 旋转风机 / 切换拔高压低；[ ] 改风力；Delete 收回。</p>
+                </section>
+                <section>
+                  <h3>04 · 读数</h3>
+                  <p>虚线带是目标区，带内数字是实时完成度。顶部“实时得分”是九十个目标分值的加权和，100 是满分。释放后进入慢动作，正好看清云在哪里卸水。</p>
+                </section>
+              </div>
+              <button id="btn-help-close" class="yl-btn primary" type="button">知道了</button>
+            </article>
+          </div>
+        </section>
+
+        <aside class="yl-dock">
+          <div class="yl-slots" id="slots"></div>
+          <div class="yl-panel">
+            <div class="yl-toolrow">
+              <button id="btn-rotate" class="yl-tool" type="button"><span>朝向</span><b id="dir-label">东</b></button>
+              <button id="btn-power" class="yl-tool" type="button"><span>风力</span><b id="power-label">中</b></button>
+              <button id="btn-preview" class="yl-tool on" type="button"><span>风场</span><b>开</b></button>
+              <button id="btn-undo" class="yl-tool" type="button">撤销</button>
+              <button id="btn-reset" class="yl-tool" type="button">清空</button>
+            </div>
+            <p class="yl-hintline" id="hintline"></p>
+            <button id="btn-release" class="yl-release" type="button">
+              <span>释放气候</span>
+              <small>20 秒推演 · 看云落点</small>
+            </button>
+          </div>
+          <footer class="yl-dock-foot">
+            <span>脑洞大开 · 第 04 期</span>
+            <span>键盘 1–4 选道具 · R 旋转</span>
+          </footer>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

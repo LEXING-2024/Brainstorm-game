@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4eee2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>对流烟道 · 脑洞大开小游戏</title>
+    <meta
+      name="description"
+      content="第 03 期《对流烟道》：热源往上推，冷源往下压，烟往哪走看你布局。六道关卡，有限道具，不可逆布局，把烟送进得分格。"
+    />
+  </head>
+  <body>
+    <div class="dl-app" id="app" data-phase="select">
+      <header class="dl-top">
+        <div class="dl-top-left">
+          <a class="brand-back" href="../../index.html"><span>←</span> 合集</a>
+          <div class="dl-title">
+            <span class="episode-tag">第 03 期</span>
+            <h1>对流烟道</h1>
+            <p>热源往上推，冷源往下压，烟往哪走看你布局。</p>
+          </div>
+        </div>
+        <div class="dl-top-right">
+          <button id="btn-map" class="chip-btn" type="button">关卡地图</button>
+          <button id="btn-help" class="chip-btn" type="button">玩法 / 道具</button>
+          <button id="btn-sound" class="chip-btn" type="button">音效 · 开</button>
+        </div>
+      </header>
+
+      <nav class="dl-rail" id="rail" aria-label="关卡进度"></nav>
+
+      <main class="dl-stage-wrap" id="stage-wrap">
+        <div class="stage-box" id="stage-box">
+          <canvas id="stage" aria-label="对流烟道游戏画面"></canvas>
+          <div class="dl-hud">
+            <div class="hud-level">
+              <span id="hud-level-no">第 01 关</span>
+              <b id="hud-level-name">低处的格子</b>
+            </div>
+            <div class="hud-score" id="hud-score-wrap">
+              <b id="hud-score">+0.0</b>
+              <span>实时净得分</span>
+            </div>
+            <div class="hud-clock" id="hud-clock" hidden>
+              <div class="clock-bar"><i id="hud-bar"></i></div>
+              <div class="clock-text"><b id="hud-time">15.0</b><span>释放</span></div>
+            </div>
+          </div>
+          <div class="stage-tip" id="tip">先看地形，再摆道具。</div>
+          <div class="countdown" id="countdown" hidden>
+            <b id="countdown-num">3</b>
+            <span>摆好就不能改了</span>
+          </div>
+          <div class="slowmo" id="slowmo" hidden>
+            <b>慢动作</b>
+            <span>最后 3 秒 · 看烟往哪走</span>
+            <button id="btn-skip" class="skip-btn" type="button">跳过</button>
+          </div>
+          <div class="toast" id="toast" hidden></div>
+        </div>
+      </main>
+
+      <footer class="dl-dock">
+        <div class="dock-place" id="dock-place">
+          <div class="slot-row" id="slot-row" aria-label="道具"></div>
+          <div class="dock-mid">
+            <div class="expect" id="expect"><span>预计净得分</span><b>—</b></div>
+            <p class="dock-note" id="dock-note">点道具 → 点空地放下；挡住烟也算一种布局。</p>
+            <div class="dock-sub">
+              <button id="btn-preview" class="chip-btn is-on" type="button">气流预览 · 开</button>
+              <button id="btn-undo" class="chip-btn" type="button">撤回</button>
+              <button id="btn-reset" class="chip-btn" type="button">重来</button>
+            </div>
+          </div>
+          <div class="dock-actions">
+            <div class="thresholds" id="thresholds"></div>
+            <button id="btn-release" class="primary-btn big" type="button">释放</button>
+          </div>
+        </div>
+
+        <div class="dock-release" id="dock-release" hidden>
+          <div class="release-status">
+            <i class="live-dot"></i>
+            <b>释放中</b>
+            <span id="release-text">同一套对流，同一个 15 秒。</span>
+          </div>
+          <div class="release-legend">
+            <span><i class="dot hot"></i>热源上升</span>
+            <span><i class="dot cold"></i>冷源下沉</span>
+            <span>最后 3 秒慢动作</span>
+          </div>
+        </div>
+      </footer>
+
+      <div class="dl-overlay" id="levelmap" hidden>
+        <div class="map-card">
+          <header class="map-head">
+            <div>
+              <span class="map-kicker">第 03 期 · 关卡</span>
+              <h2>十一条烟道，一条一条通</h2>
+              <p>烟不认路，风认。每关只教一件事，通关才开下一关。</p>
+            </div>
+            <button id="btn-map-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+          </header>
+          <div class="map-legend">
+            <span><b>★</b> 已拿到的星</span>
+            <span><b>锁</b> 上一关至少 1 星才开</span>
+            <span class="map-total" id="map-total">0 / 33 星</span>
+          </div>
+          <div class="map-grid" id="map-grid"></div>
+          <p class="map-foot">进度只存在这台电脑上。没有联网排行榜，也没有烟道通行证。</p>
+        </div>
+      </div>
+
+      <div class="dl-overlay" id="help" hidden>
+        <div class="help-card">
+          <header>
+            <div>
+              <span class="map-kicker">第 03 期 · 对流烟道</span>
+              <h2>布局，然后让物理自己走</h2>
+            </div>
+            <button id="btn-help-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+          </header>
+          <div class="help-body">
+            <h3>一关怎么走</h3>
+            <ol class="help-steps">
+              <li><b>看地形。</b>烟源、得分格、失分格、隔板和窄缝都是固定的。先判断烟该往哪边拐。</li>
+              <li><b>摆道具。</b>热源往上推，冷源往下压，挡板改路线。数量有限，放下不能挪，只能用撤回。</li>
+              <li><b>释放 15 秒。</b>烟受对流影响自己走；最后 3 秒慢动作。净得分 = 每格平均烟浓度 × 分值 × 10。</li>
+            </ol>
+
+            <h3>三件道具</h3>
+            <div class="help-props">
+              <div><b>热源</b><p>上升羽流。放低了烟过不去墙，放高了烟从出口跑掉；两个热源会叠加。</p></div>
+              <div><b>冷源</b><p>下沉气流。放在得分格上方能把烟按进去，放低了会把烟按进失分格。</p></div>
+              <div><b>挡板</b><p>132 × 14，横竖两种朝向。挡住气流，也挡住烟；窄缝旁边封一下能少漏一半。</p></div>
+            </div>
+
+            <h3>计分与星级</h3>
+            <p class="help-note">每个格子单独算平均浓度，正分格加分、负分格扣分。达标拿一星，越过更高门槛拿二星 / 三星。漏到顶部出口的烟不计分。</p>
+
+            <h3>特殊关卡</h3>
+            <p class="help-note">第 09 关起是特殊关。<b>双生 / 三塔</b>有两条或三条烟源，每条烟源独立冒烟、独立受热，热源和冷源只影响附近的烟。<b>风口</b>整条烟道有持续横风，烟会自动往右偏，挡板可以当风墙。</p>
+
+            <h3>成就</h3>
+            <ul class="help-ach" id="help-ach"></ul>
+            <p class="help-foot">本地存档，只记在这台电脑上。没有内购，也没有烟道月卡。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-overlay result" id="result" hidden>
+        <div class="result-card">
+          <div class="result-scroll">
+            <div class="result-ribbon">第 03 期 · 对流烟道 · <span id="result-level-no">第 1 关</span></div>
+            <div class="result-top">
+              <div class="result-score"><b id="result-net">+0.0</b><span>净得分</span></div>
+              <div class="result-stars" id="result-stars">
+                <i>★</i><i>★</i><i>★</i>
+              </div>
+            </div>
+            <h2 class="result-title" id="result-title">三星，烟道通了</h2>
+            <p class="result-sub" id="result-sub"></p>
+
+            <div class="result-zones" id="result-zones"></div>
+
+            <div class="result-mid">
+              <canvas id="result-thumb" width="360" height="180" aria-label="本局布局"></canvas>
+              <div class="result-mid-copy">
+                <h3>这一手的布局</h3>
+                <p id="result-meta"></p>
+              </div>
+            </div>
+
+            <p class="result-comment" id="result-comment"></p>
+            <div class="result-ach" id="result-ach" hidden></div>
+            <p class="result-foot" id="result-foot"></p>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-again" class="primary-btn" type="button">重来</button>
+            <button id="btn-next" class="ghost-btn" type="button">下一关</button>
+            <button id="btn-result-map" class="ghost-btn" type="button">关卡地图</button>
+            <button id="btn-share" class="ghost-btn" type="button">分享</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "naodongdakai-games",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "脑洞大开小游戏合集 —— Vite + TypeScript 工程",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "sim3d": "tsx tools/sim3d.ts",
+    "sim-wuyanqu": "tsx tools/wuyanqu-selftest.ts",
+    "sim-duiliu": "tsx tools/duiliu-sim.ts",
+    "sim-yangliu": "tsx tools/yangliu-sim.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^7.1.0"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.187.0"
+  }
+}

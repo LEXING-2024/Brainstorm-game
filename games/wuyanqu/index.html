@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>无烟区 · 脑洞大开小游戏</title>
+    <meta
+      name="description"
+      content="第 02 期《无烟区》：两个一模一样的房间，各守一块无烟区。四件道具，八张地图，从火柴盒到空旷大厅；每张图的隔墙、门位、柱子都不一样，不只是放大。双烟源、风扇、挡板、吸风机一起上，谁的无烟区更淡谁赢。你保护得很好，就是保护的是烟。"
+    />
+  </head>
+  <body>
+    <div class="wy-app" id="app" data-phase="place">
+      <header class="wy-top">
+        <div class="wy-top-left">
+          <a class="brand-back" href="../../index.html"><span>←</span> 合集</a>
+          <div class="wy-title">
+            <span class="episode-tag">第 02 期</span>
+            <h1>无烟区</h1>
+            <p>你保护得很好，就是保护的是烟。</p>
+          </div>
+        </div>
+        <div class="wy-top-right">
+          <div class="diff-group" id="diff-group" role="group" aria-label="难度">
+            <button class="diff-btn" data-diff="easy" type="button">简单</button>
+            <button class="diff-btn" data-diff="normal" type="button">普通</button>
+            <button class="diff-btn" data-diff="hard" type="button">困难</button>
+          </div>
+          <button id="btn-help" class="chip-btn" type="button">玩法 / 道具</button>
+          <button id="btn-sound" class="chip-btn" type="button">音效 · 开</button>
+        </div>
+      </header>
+
+      <section class="wy-hud" aria-label="比分与地图">
+        <div class="hud-card me">
+          <span>你 · 无烟区烟量</span>
+          <b id="hud-me">--</b>
+        </div>
+        <div class="hud-mid">
+          <label class="map-pick" for="map-select">房间</label>
+          <select id="map-select" class="map-select" aria-label="选择地图"></select>
+          <div class="hud-meta">
+            <span id="hud-map-size">560 × 560</span>
+            <b id="hud-phase">布置</b>
+          </div>
+          <div class="release-progress" id="release-progress" hidden>
+            <i id="release-fill"></i>
+          </div>
+        </div>
+        <div class="hud-card ai">
+          <span>AI · 无烟区烟量</span>
+          <b id="hud-ai">??</b>
+        </div>
+      </section>
+
+      <main class="wy-stage-wrap">
+        <canvas id="stage" aria-label="无烟区游戏画面"></canvas>
+        <div class="stage-tip" id="tip">放完 4 件就释放 · 没有倒计时，也没有自动补齐</div>
+        <div class="slowmo" id="slowmo" hidden>
+          <b>慢动作</b>
+          <span>烟最浓的时候放慢 · 看它从入口和回风缝怎么钻</span>
+          <button id="btn-skip" class="skip-btn" type="button">跳过</button>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+      </main>
+
+      <footer class="wy-dock">
+        <div class="dock-view dock-place" data-view="place">
+          <div class="slot-row" id="slot-row" aria-label="道具槽"></div>
+          <div class="dock-side">
+            <p class="dock-note">点道具 → 点房间放置；拖动已放的道具可微调。双烟源是一件道具、两个喷口；风扇 / 吸风机点方向轮盘转朝向。</p>
+            <div class="dock-actions">
+              <button id="btn-confirm" class="primary-btn" type="button">确认释放</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-view dock-release" data-view="release" hidden>
+          <div class="release-status">
+            <i class="live-dot"></i>
+            <b>释放中</b>
+            <span>没有倒计时 · AI 的布置和它那侧的烟场全程可见。</span>
+          </div>
+          <div class="release-legend">
+            <span><i class="dot me"></i>你的房间</span>
+            <span><i class="dot ai"></i>AI 的房间 · 实时可见</span>
+            <span>最后阶段慢动作</span>
+          </div>
+        </div>
+      </footer>
+
+      <div class="wy-result" id="result" hidden>
+        <div class="result-card">
+          <div class="result-scroll">
+          <div class="result-ribbon">第 02 期 · 无烟区 · <span id="result-map">标准间</span></div>
+          <h2 class="result-title" id="result-title">你赢了</h2>
+          <p class="result-sub" id="result-sub"></p>
+
+          <div class="score-compare">
+            <div class="cmp-side me">
+              <span>你</span>
+              <b id="score-me">0</b>
+              <i>无烟区烟量</i>
+            </div>
+            <div class="cmp-mid">
+              <b id="score-gap">0</b>
+              <span id="score-gap-label">差值</span>
+            </div>
+            <div class="cmp-side ai">
+              <span>AI</span>
+              <b id="score-ai">0</b>
+              <i>无烟区烟量</i>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="heat-panel">
+              <h3>你的 9 格 · 左列是无烟区</h3>
+              <div class="heat" id="heat"></div>
+              <p>数字 = 单格平均烟量 ×100；左列 3 格计入无烟区</p>
+            </div>
+            <div class="mini-panel">
+              <div class="mini">
+                <canvas id="mini-me" width="220" height="220"></canvas>
+                <span>你</span>
+              </div>
+              <div class="mini">
+                <canvas id="mini-ai" width="220" height="220"></canvas>
+                <span>AI</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="commentary" id="commentary"></p>
+          <p class="ai-mind" id="ai-mind"></p>
+          <div class="ach-row" id="result-ach" hidden></div>
+          <p class="stat-line" id="result-stats"></p>
+          <p class="result-foot">无烟区低者胜。平局看区内峰值，再平看全屋烟量，最后看门洞区。</p>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-again" class="primary-btn" type="button">再来一局</button>
+            <button id="btn-diff" class="ghost-btn" type="button">换难度</button>
+            <button id="btn-share" class="ghost-btn" type="button">分享</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wy-help" id="help" hidden>
+        <div class="help-card">
+          <header>
+            <h2>怎么玩《无烟区》</h2>
+            <button id="btn-help-close" class="icon-btn" type="button" aria-label="关闭">×</button>
+          </header>
+          <div class="help-body">
+            <h3>一局怎么走</h3>
+            <ol class="help-steps">
+              <li><b>选地图，自由布置。</b>从火柴盒 320 到空旷大厅 1000，八张图的隔墙、门位、柱子都不一样；大图不只是把房间放大，路线也跟着变。点下方 4 件道具，再点自己房间放置；没有倒计时，也不会自动补齐，放完手动点「确认释放」。</li>
+              <li><b>同时释放。</b>两边同一套烟雾物理；释放一开始，AI 的道具、挡板和它那一侧的烟场就全部可见。没有 3 秒倒数。</li>
+              <li><b>算分。</b>无烟区 = 靠背墙的一列 3 个 3×3 格。区内平均浓度 ×100 是主分，低者胜；平局看区内峰值 → 全屋烟量 → 门洞区。</li>
+            </ol>
+
+            <p class="help-zone"><b>无烟区结构：</b>玻璃隔断把房间尾部分成一块保护区。主入口夹在两根柱子之间，100 长的挡板正好塞得下；下方还有一条 40 px 回风缝，挡板塞不进去。无烟区、入口和回风缝按房间尺寸推导，但每张图的内部隔墙与门洞位置是单独排的。灰色矩形是内隔墙，烟、风、吸力都不能穿过去。</p>
+
+            <h3>4 件道具</h3>
+            <div class="help-props">
+              <div><b>双烟源 ×1</b><p>一件道具、两个喷口，烟量是单喷口的两倍。放哪都先熏自己，不能放进无烟区；贴着门放才容易被吹出去。</p></div>
+              <div><b>风扇 ×1</b><p>朝 8 个方向之一猛吹。朝门吹是排烟；放无烟区里朝入口吹，是一道风帘。</p></div>
+              <div><b>挡板 ×1</b><p>100 × 14。竖着贴门封门；竖着塞进无烟区主入口是护区。回风缝太窄，塞不住。</p></div>
+              <div><b>吸风机 ×1</b><p>把周围的烟往身上吸，滤芯每秒吃掉一部分。放无烟区里过滤，放门口拦截对面的烟。</p></div>
+            </div>
+
+            <h3>8 张地图，不是 8 个尺寸</h3>
+            <ul class="help-maps">
+              <li><b>火柴盒 320</b>：无墙、无柱，烟一步就到；教学局，先学看门和回风缝。</li>
+              <li><b>折角间 420</b>：一道 L 形隔墙，门口被掰成两段；直送会撞墙，得选上绕或下绕。</li>
+              <li><b>标准间 560</b>：三柱加两片短鳍，上下门各挡半截，中间留一条缝。</li>
+              <li><b>折返廊 640</b>：上下两片长墙从边界伸进来，S 形折返；直线距离不再是实际距离。</li>
+              <li><b>双子间 720</b>：一道横墙把房间切成上下半区，两个门各进一半，串门只能从墙两端绕。</li>
+              <li><b>回字院 820</b>：中央围出回字院，左右各留缺口；烟可以走外环，也可以穿内院。</li>
+              <li><b>长车间 900</b>：两片长墙切出三条车道，中间再插竖墙；路线多，风扇不能只朝一个方向吹。</li>
+              <li><b>空旷大厅 1000</b>：最大空场，两条长鳍加一块中央岛；烟场拉得极长，半路就会散。</li>
+            </ul>
+
+            <h3>AI 的四种打法</h3>
+            <ul class="help-ai">
+              <li><b>激进 · 双门灌烟</b>：两个烟源怼门，挡板封另一个门；无烟区只留吸风机，赌你灌不进来。</li>
+              <li><b>保守 · 封区</b>：挡板堵自家无烟区主入口，吸风机守区内，再慢慢从门排烟。</li>
+              <li><b>均衡 · 风帘</b>：风扇在无烟区里朝入口吹，挡板封一个门，吸风机守回风缝。</li>
+              <li><b>赌狗 · 空区</b>：挡板和吸风机全押在门上，无烟区不设防，赌你打不进来。</li>
+            </ul>
+
+            <h3>成就</h3>
+            <ul class="help-ach" id="help-ach"></ul>
+            <p class="help-foot">本地存档，只记在这台电脑上。没有内购，也没有烟雾弹。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

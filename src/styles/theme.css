@@ -1,0 +1,232 @@
+/* ============================================================
+   脑洞大开小游戏 · 共用设计系统
+   奶油纸感 + 深墨线条 + 珊瑚橙/薄荷绿双色
+   ============================================================ */
+:root {
+  --ink: #241f1a;
+  --ink-soft: rgba(36, 31, 26, 0.62);
+  --paper: #f6f1e7;
+  --paper-2: #fffaf0;
+  --paper-3: #efe7d8;
+  --coral: #ff5c39;
+  --coral-soft: #ffe1d7;
+  --teal: #1fa98c;
+  --teal-soft: #d7f3ec;
+  --blue: #4b7bec;
+  --yellow: #ffc53d;
+  --pink: #ffc9d6;
+  --line: rgba(36, 31, 26, 0.16);
+  --shadow-hard: 0 5px 0 rgba(36, 31, 26, 0.9);
+  --shadow-soft: 0 10px 30px rgba(36, 31, 26, 0.14);
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    system-ui, -apple-system, sans-serif;
+  --mono: "SFMono-Regular", "JetBrains Mono", "Consolas", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--coral);
+  color: #fff;
+}
+
+/* 纸面点阵 */
+.paper-dots {
+  background-image: radial-gradient(rgba(36, 31, 26, 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* ---------------- 按钮 ---------------- */
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--coral);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.04);
+}
+
+.primary-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(36, 31, 26, 0.9);
+}
+
+.primary-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 3px 0 rgba(36, 31, 26, 0.4);
+}
+
+.primary-btn.big {
+  padding: 14px 30px;
+  font-size: 17px;
+  border-radius: 16px;
+}
+
+.ghost-btn,
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(36, 31, 26, 0.85);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.ghost-btn:hover,
+.chip-btn:hover {
+  background: #fff;
+}
+
+.ghost-btn:active,
+.chip-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 rgba(36, 31, 26, 0.85);
+}
+
+.chip-btn {
+  padding: 8px 14px;
+  font-size: 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(36, 31, 26, 0.8);
+}
+
+.chip-btn.is-off {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.step-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(36, 31, 26, 0.8);
+}
+
+.step-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.step-btn.wide {
+  width: auto;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(36, 31, 26, 0.8);
+}
+
+.icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ---------------- 通用小部件 ---------------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.ai {
+  background: var(--teal);
+}
+
+.dot.me {
+  background: var(--coral);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

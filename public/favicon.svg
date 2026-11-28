@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f6f1e7" />
+
+  <!-- 01 · 高台一放：斜坡与球 -->
+  <rect x="7" y="7" width="23" height="23" rx="6" fill="#ffe3d8" stroke="#241f1a" stroke-width="1.8" />
+  <path d="M10 25 L17 14 H25 L29 25" stroke="#8a6038" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="20" cy="13" r="4" fill="#ff5c39" stroke="#241f1a" stroke-width="1.5" />
+
+  <!-- 02 · 无烟区：镜像房间与烟 -->
+  <rect x="34" y="7" width="23" height="23" rx="6" fill="#dff3ed" stroke="#241f1a" stroke-width="1.8" />
+  <rect x="47" y="7" width="5" height="23" fill="#241f1a" opacity="0.32" />
+  <path d="M38 9 V28 M44 9 V28 M56 9 V28" stroke="#1fa98c" stroke-width="2.2" />
+  <circle cx="42" cy="17" r="4.5" fill="#8f969f" opacity="0.45" />
+
+  <!-- 03 · 对流烟道：上下推流 -->
+  <rect x="7" y="34" width="23" height="23" rx="6" fill="#1d2637" stroke="#241f1a" stroke-width="1.8" />
+  <path d="M15 53 V39 M22 53 V45" stroke="#ff7a5c" stroke-width="3" stroke-linecap="round" />
+  <path d="M12 39 l3 -4 3 4 M19 45 l3 -4 3 4" fill="#ff7a5c" />
+
+  <!-- 04 · 洋流推演：海面与暖光 -->
+  <rect x="34" y="34" width="23" height="23" rx="6" fill="#12313a" stroke="#241f1a" stroke-width="1.8" />
+  <path d="M37 52 Q43 44 50 52 Q53 56 57 52" stroke="#43d9c2" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="50" cy="42" r="3.5" fill="#ffc53d" />
+</svg>

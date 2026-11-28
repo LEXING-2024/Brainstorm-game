@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>脑洞大开小游戏 · 一期一个烧脑的脑洞，玩就完了</title>
+    <meta
+      name="description"
+      content="脑洞大开小游戏：每期一个脑洞，玩就完了。目前只开放第 01 期《高台一放》。第 02–06 期暂未开放。"
+    />
+  </head>
+  <body>
+    <div class="home">
+      <main class="home-shell">
+        <header class="home-head">
+          <div class="kicker">
+            <span class="kdot"></span>
+            一期一个烧脑的脑洞，玩就完了
+          </div>
+          <h1>
+            <span>脑洞</span><em>大开</em>
+            <strong>小游戏</strong>
+          </h1>
+          <p class="lede">
+            每期一个脑洞，玩就完了。目前只开放第 01 期。<br />
+            放一件东西，看它走多远；第 02 期起全部先锁着，做出来再开门。
+          </p>
+          <div class="home-badges">
+            <span class="pill">仅第 01 期可玩</span>
+            <span class="pill">3D 刚体 + 软体</span>
+            <span class="pill">其余期数暂未开放</span>
+          </div>
+
+          <div class="home-status" aria-label="合集进度">
+            <span><b>1</b>期可玩</span>
+            <span><b>1</b>个开放关卡</span>
+            <span><b>5</b>期暂未开放</span>
+          </div>
+        </header>
+
+        <section class="episodes" aria-label="期数">
+          <article class="episode-card live">
+            <div class="ep-top">
+              <span class="ep-no">第 01 期</span>
+              <span class="ep-live"><i></i>可玩</span>
+            </div>
+
+            <div class="ep-main">
+              <div class="ep-copy">
+                <h2>高台一放</h2>
+                <div class="ep-type"><span>博弈类型</span><b>双人零和 · 物理竞速</b></div>
+                <p class="ep-line">放上去，松手，看它走多远。</p>
+                <p class="ep-desc">
+                  一个固定关卡，21 件生活物品。玩家和 AI 各挑一件、各摆一次，同时在两条赛道释放。
+                  摩擦、形状、重心、弹性、软垫、小凸起，全部交给物理；21 局 11 胜。
+                </p>
+                <ul class="ep-tags">
+                  <li>21 件生活物品</li>
+                  <li>3D 刚体 + 软体</li>
+                  <li>21 局 11 胜</li>
+                </ul>
+                <div class="ep-record" id="ep-record">还没有记录，去放第一次。</div>
+                <a class="play-btn" href="./games/gaotai/index.html">开始放 <span>→</span></a>
+              </div>
+
+              <div class="ep-art" aria-hidden="true">
+                <svg viewBox="0 0 560 340" fill="none">
+                  <!-- 背景装饰 -->
+                  <g opacity="0.45">
+                    <path d="M470 60 l5 10 10 5 -10 5 -5 10 -5 -10 -10 -5 10 -5z" fill="#ffc53d" />
+                    <path d="M72 58 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4z" fill="#1fa98c" />
+                    <circle cx="523" cy="96" r="4" fill="#ff5c39" />
+                  </g>
+
+                  <!-- 物品池 -->
+                  <text x="24" y="38" font-size="10" font-weight="800" fill="#6f665d" font-family="sans-serif">21 件物品</text>
+                  <g opacity="0.9">
+                    <circle cx="126" cy="32" r="7" fill="#ef5b5b" stroke="#241f1a" stroke-width="1.8" />
+                    <rect x="142" y="24" width="16" height="16" rx="3" fill="#ffd447" stroke="#241f1a" stroke-width="1.8" />
+                    <path d="M168 40 q7 -16 14 0z" fill="#7ea7ff" stroke="#241f1a" stroke-width="1.8" />
+                  </g>
+
+                  <!-- AI 赛道 -->
+                  <g>
+                    <rect x="20" y="68" width="520" height="110" rx="16" fill="#fff8eb" opacity="0.58" />
+                    <circle cx="34" cy="84" r="4" fill="#1fa98c" />
+                    <text x="44" y="88" font-size="10" font-weight="900" fill="#241f1a" font-family="sans-serif">AI</text>
+                    <text x="184" y="92" font-size="9" font-weight="700" fill="#6f665d" font-family="sans-serif">刚体</text>
+
+                    <rect x="32" y="132" width="146" height="13" rx="4" fill="#d3a066" stroke="#241f1a" stroke-width="2.5" />
+                    <rect x="34" y="145" width="142" height="9" fill="#b07b45" />
+                    <rect x="52" y="154" width="9" height="24" fill="#8a6038" stroke="#241f1a" stroke-width="1.5" />
+                    <rect x="148" y="154" width="9" height="24" fill="#8a6038" stroke="#241f1a" stroke-width="1.5" />
+
+                    <g transform="translate(146 112)">
+                      <ellipse cx="0" cy="18" rx="24" ry="5" fill="#241f1a" opacity="0.14" />
+                      <rect x="-23" y="-17" width="46" height="34" rx="6" fill="#c9d2dd" stroke="#241f1a" stroke-width="3" />
+                      <ellipse cx="0" cy="-17" rx="23" ry="6" fill="#eff3f6" stroke="#241f1a" stroke-width="2.5" />
+                      <circle cx="-8" cy="4" r="4" fill="#ff5c39" />
+                    </g>
+
+                    <path d="M178 138 C252 138 272 174 338 174 H512" stroke="#8a6038" stroke-width="24" />
+                    <path d="M178 138 C252 138 272 174 338 174 H512" stroke="#d3a066" stroke-width="18" />
+                    <path d="M180 129 C252 129 272 164 338 164 H508" stroke="#f0cb97" stroke-width="2" opacity="0.85" />
+
+                    <path d="M170 110 Q254 72 322 142 Q372 188 428 174" stroke="#ff5c39" stroke-width="2.5" stroke-dasharray="8 7" />
+                    <circle cx="366" cy="166" r="12" fill="#ef5b5b" stroke="#241f1a" stroke-width="2.5" />
+                    <path d="M359 161 a9 9 0 0 1 8 -3" stroke="#fff" stroke-width="2.5" opacity="0.7" />
+                    <ellipse cx="366" cy="180" rx="13" ry="3" fill="#241f1a" opacity="0.13" />
+                    <circle cx="456" cy="174" r="10" stroke="#ff5c39" stroke-width="2" stroke-dasharray="4 5" opacity="0.7" />
+
+                    <path d="M180 186 H512" stroke="#241f1a" stroke-width="1.5" opacity="0.28" />
+                    <path d="M240 182 v8 M300 182 v8 M360 182 v8 M420 182 v8 M480 182 v8" stroke="#241f1a" stroke-width="1.5" opacity="0.35" />
+                  </g>
+
+                  <!-- 玩家赛道 -->
+                  <g>
+                    <rect x="20" y="190" width="520" height="114" rx="16" fill="#fff2e8" opacity="0.55" />
+                    <circle cx="34" cy="206" r="4" fill="#ff5c39" />
+                    <text x="44" y="210" font-size="10" font-weight="900" fill="#241f1a" font-family="sans-serif">你</text>
+                    <text x="184" y="214" font-size="9" font-weight="700" fill="#6f665d" font-family="sans-serif">软体</text>
+
+                    <rect x="32" y="246" width="146" height="13" rx="4" fill="#d3a066" stroke="#241f1a" stroke-width="2.5" />
+                    <rect x="34" y="259" width="142" height="9" fill="#b07b45" />
+                    <rect x="52" y="268" width="9" height="20" fill="#8a6038" stroke="#241f1a" stroke-width="1.5" />
+                    <rect x="148" y="268" width="9" height="20" fill="#8a6038" stroke="#241f1a" stroke-width="1.5" />
+
+                    <g transform="translate(146 224)">
+                      <ellipse cx="0" cy="24" rx="28" ry="5" fill="#241f1a" opacity="0.12" />
+                      <path d="M-25 16 C-32 -2 -18 -20 0 -19 C20 -21 31 -3 27 15 C24 28 -20 30 -25 16Z" fill="#4f7cff" stroke="#241f1a" stroke-width="3" />
+                      <path d="M-13 -4 a11 11 0 0 1 8 -8" stroke="#fff" stroke-width="3" opacity="0.55" />
+                      <circle cx="4" cy="7" r="3" fill="#241f1a" />
+                      <circle cx="16" cy="7" r="3" fill="#241f1a" />
+                    </g>
+
+                    <path d="M178 252 C262 252 286 292 352 292 H512" stroke="#8a6038" stroke-width="24" />
+                    <path d="M178 252 C262 252 286 292 352 292 H512" stroke="#d3a066" stroke-width="18" />
+                    <path d="M180 243 C262 243 286 282 352 282 H508" stroke="#f0cb97" stroke-width="2" opacity="0.85" />
+
+                    <path d="M170 224 Q260 204 330 275 Q374 300 424 292" stroke="#ff5c39" stroke-width="2.5" stroke-dasharray="8 7" />
+                    <rect x="430" y="286" width="58" height="8" rx="4" fill="#ffc9d6" stroke="#241f1a" stroke-width="2" />
+                    <text x="459" y="280" font-size="8.5" font-weight="700" fill="#6f665d" text-anchor="middle" font-family="sans-serif">软垫</text>
+                    <circle cx="366" cy="284" r="10" stroke="#ff5c39" stroke-width="2" stroke-dasharray="4 5" opacity="0.65" />
+
+                    <path d="M40 318 H520" stroke="#241f1a" stroke-width="1.5" opacity="0.3" />
+                    <path d="M40 312 v12 M120 314 v8 M200 314 v8 M280 314 v8 M360 314 v8 M440 314 v8 M520 314 v8" stroke="#241f1a" stroke-width="1.5" opacity="0.4" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="episode-card live is-soon" aria-disabled="true">
+            <div class="ep-top">
+              <span class="ep-no">第 02 期</span>
+              <span class="ep-live is-soon"><i></i>暂未开放</span>
+            </div>
+
+            <div class="ep-main">
+              <div class="ep-copy">
+                <h2>无烟区</h2>
+                <div class="ep-type"><span>博弈类型</span><b>人机零和 · 区域控制</b></div>
+                <p class="ep-line">你保护得很好，可惜保护的是烟。</p>
+                <p class="ep-desc">
+                  两个一模一样的房间，各有一块玻璃隔断的无烟区。8 张地图，从火柴盒 320 到空旷大厅 1000；
+                  每张图的隔墙、门位和柱子都不同，不是把房间简单放大。双烟源、风扇、挡板、吸风机一起上，
+                  没有倒计时，放完就同时释放。堵门、堵区入口、放风帘，物理会告诉你哪块无烟区先失守。
+                </p>
+                <ul class="ep-tags">
+                  <li>8 张地图 320–1000</li>
+                  <li>隔墙 + 门位每图不同</li>
+                  <li>4 件道具</li>
+                  <li>无倒计时释放</li>
+                  <li>四种 AI 打法</li>
+                </ul>
+                <div class="ep-record">第 02 期暂未开放，入口先锁上。</div>
+                <span class="play-btn is-disabled" aria-disabled="true">暂未开放</span>
+              </div>
+
+              <div class="ep-art" aria-hidden="true">
+                <svg viewBox="0 0 560 340" fill="none">
+                  <g opacity="0.5">
+                    <path d="M478 58 l5 10 10 5 -10 5 -5 10 -5 -10 -10 -5 10 -5z" fill="#ffc53d" />
+                    <path d="M62 28 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4z" fill="#1fa98c" />
+                    <circle cx="522" cy="104" r="4" fill="#ff5c39" />
+                  </g>
+
+                  <!-- 地图信息 -->
+                  <text x="22" y="40" font-size="9.5" font-weight="800" fill="#6f665d" font-family="sans-serif">8 张地图 · 320–1000</text>
+                  <text x="538" y="40" font-size="9.5" font-weight="800" fill="#6f665d" text-anchor="end" font-family="sans-serif">4 种 AI · 无倒计时</text>
+
+                  <!-- 两个镜像房间 -->
+                  <g>
+                    <rect x="18" y="64" width="226" height="176" rx="8" fill="#fffaf0" stroke="#241f1a" stroke-width="3" />
+                    <rect x="316" y="64" width="226" height="176" rx="8" fill="#f4fbf8" stroke="#241f1a" stroke-width="3" />
+
+                    <rect x="18" y="64" width="64" height="176" fill="#1fa98c" opacity="0.10" />
+                    <rect x="478" y="64" width="64" height="176" fill="#1fa98c" opacity="0.10" />
+                    <g stroke="#1fa98c" stroke-width="3" opacity="0.55">
+                      <path d="M82 64 V125 M82 157 V198 M82 224 V240" />
+                      <path d="M478 64 V125 M478 157 V198 M478 224 V240" />
+                    </g>
+                    <text x="22" y="232" font-size="7.5" font-weight="700" fill="#167d68" font-family="sans-serif">无烟区</text>
+                    <text x="498" y="232" font-size="7.5" font-weight="700" fill="#167d68" font-family="sans-serif">无烟区</text>
+
+                    <path d="M82 70 V234 M163 70 V234 M24 122 H238 M24 180 H238" stroke="#e7dfd2" stroke-width="1.5" />
+                    <path d="M397 70 V234 M478 70 V234 M322 122 H536 M322 180 H536" stroke="#dfeee8" stroke-width="1.5" />
+
+                    <!-- 中间隔墙与两个门洞 -->
+                    <rect x="244" y="64" width="72" height="48" fill="#2d2721" />
+                    <rect x="244" y="132" width="72" height="44" fill="#2d2721" />
+                    <rect x="244" y="196" width="72" height="44" fill="#2d2721" />
+                    <circle cx="280" cy="116" r="9" fill="#fffaf0" stroke="#241f1a" stroke-width="2" />
+                    <text x="280" y="120" font-size="9" font-weight="800" text-anchor="middle" fill="#241f1a" font-family="sans-serif">1</text>
+                    <circle cx="280" cy="184" r="9" fill="#fffaf0" stroke="#241f1a" stroke-width="2" />
+                    <text x="280" y="188" font-size="9" font-weight="800" text-anchor="middle" fill="#241f1a" font-family="sans-serif">2</text>
+
+                    <!-- 柱子 -->
+                    <g stroke="#241f1a" stroke-width="2" fill="#e3dacb">
+                      <circle cx="82" cy="122" r="11" />
+                      <circle cx="82" cy="180" r="11" />
+                      <circle cx="163" cy="180" r="11" />
+                      <circle cx="478" cy="122" r="11" />
+                      <circle cx="478" cy="180" r="11" />
+                      <circle cx="397" cy="180" r="11" />
+                    </g>
+
+                    <circle cx="32" cy="82" r="4" fill="#ff5c39" />
+                    <text x="42" y="86" font-size="9" font-weight="800" fill="#241f1a" font-family="sans-serif">你</text>
+                    <circle cx="524" cy="82" r="4" fill="#1fa98c" />
+                    <text x="514" y="86" font-size="9" font-weight="800" fill="#241f1a" text-anchor="end" font-family="sans-serif">AI</text>
+
+                    <!-- 烟：细密颗粒 + 薄雾 -->
+                    <defs>
+                      <filter id="smokeSoft" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="3.6" />
+                      </filter>
+                    </defs>
+                    <g fill="#8f969f" filter="url(#smokeSoft)">
+                      <path
+                        d="M462 154 C438 118 416 128 398 146 C374 170 350 142 326 154 C300 166 276 142 252 150 C228 158 210 158 184 162"
+                        stroke="#8f969f"
+                        stroke-width="12"
+                        stroke-linecap="round"
+                        opacity="0.10"
+                      />
+                      <circle cx="454" cy="130" r="13" opacity="0.24" />
+                      <circle cx="436" cy="116" r="8" opacity="0.18" />
+                      <circle cx="430" cy="150" r="12" opacity="0.22" />
+                      <circle cx="412" cy="132" r="9" opacity="0.20" />
+                      <circle cx="404" cy="164" r="10" opacity="0.18" />
+                      <circle cx="388" cy="146" r="8" opacity="0.18" />
+                      <circle cx="374" cy="166" r="7" opacity="0.16" />
+                      <circle cx="356" cy="142" r="8" opacity="0.16" />
+                      <circle cx="342" cy="158" r="7" opacity="0.15" />
+                      <circle cx="322" cy="148" r="7" opacity="0.14" />
+                      <circle cx="300" cy="156" r="6" opacity="0.13" />
+                      <circle cx="280" cy="140" r="6" opacity="0.12" />
+                      <circle cx="260" cy="152" r="5.5" opacity="0.10" />
+                      <circle cx="238" cy="158" r="5" opacity="0.09" />
+                      <circle cx="214" cy="154" r="4.5" opacity="0.08" />
+                      <circle cx="190" cy="162" r="3.5" opacity="0.06" />
+                    </g>
+                    <g fill="#7f8791" opacity="0.34">
+                      <circle cx="468" cy="144" r="1.6" />
+                      <circle cx="446" cy="172" r="1.4" />
+                      <circle cx="420" cy="108" r="1.5" />
+                      <circle cx="402" cy="184" r="1.6" />
+                      <circle cx="366" cy="126" r="1.4" />
+                      <circle cx="346" cy="174" r="1.5" />
+                      <circle cx="314" cy="132" r="1.3" />
+                      <circle cx="294" cy="170" r="1.4" />
+                      <circle cx="246" cy="136" r="1.3" />
+                      <circle cx="220" cy="172" r="1.2" />
+                      <circle cx="178" cy="150" r="1.1" />
+                    </g>
+                    <path d="M410 162 Q340 150 300 142" stroke="#4b7bec" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.7" />
+                    <path d="M300 142 l9 -3 v8z" fill="#4b7bec" opacity="0.7" />
+
+                    <!-- 玩家：双烟源、风扇、挡板 -->
+                    <g transform="translate(116 196)">
+                      <rect x="-17" y="-8" width="16" height="9" rx="3" fill="#3a342c" stroke="#241f1a" stroke-width="1.5" />
+                      <rect x="1" y="-8" width="16" height="9" rx="3" fill="#3a342c" stroke="#241f1a" stroke-width="1.5" />
+                      <circle cx="-9" cy="-8" r="2.2" fill="#ff5c39" />
+                      <circle cx="9" cy="-8" r="2.2" fill="#ff5c39" />
+                    </g>
+                    <circle cx="130" cy="150" r="11" fill="#efe6d6" stroke="#241f1a" stroke-width="2.2" />
+                    <g stroke="#241f1a" stroke-width="1.5" stroke-linecap="round">
+                      <path d="M130 150 L139 145 M130 150 L137 158 M130 150 L121 142" />
+                    </g>
+                    <circle cx="130" cy="150" r="2.5" fill="#ff5c39" />
+                    <rect x="228" y="192" width="7" height="30" rx="2" fill="#c99a63" stroke="#241f1a" stroke-width="1.8" />
+
+                    <!-- AI：烟源、吸风机、挡板 -->
+                    <g transform="translate(352 104)">
+                      <rect x="-16" y="-8" width="16" height="9" rx="3" fill="#3a342c" stroke="#241f1a" stroke-width="1.5" />
+                      <rect x="2" y="-8" width="16" height="9" rx="3" fill="#3a342c" stroke="#241f1a" stroke-width="1.5" />
+                      <circle cx="-8" cy="-8" r="2.2" fill="#1fa98c" />
+                      <circle cx="10" cy="-8" r="2.2" fill="#1fa98c" />
+                    </g>
+                    <rect x="350" y="198" width="20" height="20" rx="4" fill="#e4ece7" stroke="#241f1a" stroke-width="2" />
+                    <path d="M354 204 H366 M354 209 H366 M354 214 H366" stroke="#241f1a" stroke-width="1" opacity="0.5" />
+                    <rect x="468" y="192" width="7" height="30" rx="2" fill="#c99a63" stroke="#241f1a" stroke-width="1.8" />
+                  </g>
+
+                  <text x="280" y="296" font-size="9" font-weight="700" fill="#6f665d" text-anchor="middle" font-family="sans-serif">同一张图 · 镜像开局 · 烟从门洞穿过去</text>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <section class="track03 is-soon" aria-labelledby="track03-title" aria-disabled="true">
+            <div class="track03-head">
+              <div class="track03-kicker"><span class="track03-dot"></span>第 03 期 · 关卡制 <span class="track03-soon">暂未开放</span></div>
+              <div class="track03-heading">
+                <h2 id="track03-title">对流烟道</h2>
+                <span class="track03-type">博弈类型 · 单人对系统 · 因果解谜</span>
+              </div>
+              <p>热源往上推，冷源往下压。十一条烟道，先布，再放。</p>
+              <div class="track03-actions">
+                <span class="track03-count"><b>11</b><i>关 · 暂未开放</i></span>
+                <span class="track03-play is-disabled" aria-disabled="true">暂未开放</span>
+              </div>
+            </div>
+
+            <nav class="track03-rail" id="dliu-track" aria-label="对流烟道十一关">
+              <a class="track03-node" data-level="1" aria-disabled="true">
+                <span class="track03-no">01</span>
+                <span class="track03-diff starter">入门</span>
+                <span class="track03-name">低处的格子</span>
+                <span class="track03-tag">翻墙</span>
+                <span class="track03-stars" data-stars="1">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="2" aria-disabled="true">
+                <span class="track03-no">02</span>
+                <span class="track03-diff easy">简单</span>
+                <span class="track03-name">窄缝</span>
+                <span class="track03-tag">挤过去</span>
+                <span class="track03-stars" data-stars="2">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="3" aria-disabled="true">
+                <span class="track03-no">03</span>
+                <span class="track03-diff mid">进阶</span>
+                <span class="track03-name">高处不胜烟</span>
+                <span class="track03-tag">串联</span>
+                <span class="track03-stars" data-stars="3">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="4" aria-disabled="true">
+                <span class="track03-no">04</span>
+                <span class="track03-diff hard">困难</span>
+                <span class="track03-name">两个出口</span>
+                <span class="track03-tag">取舍</span>
+                <span class="track03-stars" data-stars="4">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="5" aria-disabled="true">
+                <span class="track03-no">05</span>
+                <span class="track03-diff hard">困难</span>
+                <span class="track03-name">红色陷阱</span>
+                <span class="track03-tag">别按错</span>
+                <span class="track03-stars" data-stars="5">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="6" aria-disabled="true">
+                <span class="track03-no">06</span>
+                <span class="track03-diff expert">极难</span>
+                <span class="track03-name">烟道总复习</span>
+                <span class="track03-tag">综合</span>
+                <span class="track03-stars" data-stars="6">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="7" aria-disabled="true">
+                <span class="track03-no">07</span>
+                <span class="track03-diff hell">地狱</span>
+                <span class="track03-name">地狱·逆流</span>
+                <span class="track03-tag">逆风</span>
+                <span class="track03-stars" data-stars="7">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="8" aria-disabled="true">
+                <span class="track03-no">08</span>
+                <span class="track03-diff hell">地狱</span>
+                <span class="track03-name">地狱·终局</span>
+                <span class="track03-tag">极限</span>
+                <span class="track03-stars" data-stars="8">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="9" aria-disabled="true">
+                <span class="track03-no">09</span>
+                <span class="track03-diff special">特殊</span>
+                <span class="track03-name">特殊·双生</span>
+                <span class="track03-tag">两条烟源</span>
+                <span class="track03-stars" data-stars="9">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="10" aria-disabled="true">
+                <span class="track03-no">10</span>
+                <span class="track03-diff special">特殊</span>
+                <span class="track03-name">特殊·风口</span>
+                <span class="track03-tag">持续横风</span>
+                <span class="track03-stars" data-stars="10">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="11" aria-disabled="true">
+                <span class="track03-no">11</span>
+                <span class="track03-diff special">特殊</span>
+                <span class="track03-name">特殊·三塔</span>
+                <span class="track03-tag">三条烟源</span>
+                <span class="track03-stars" data-stars="11">☆☆☆</span>
+              </a>
+            </nav>
+
+            <div class="track03-foot">
+              <span>第 03 期暂未开放，十一条烟道先锁着。</span>
+              <span class="track03-line"></span>
+              <span class="track03-hint">入口暂未开放 · 上线后再开第一关</span>
+            </div>
+          </section>
+
+          <section class="track03 track04 is-soon" aria-labelledby="track04-title" aria-disabled="true">
+            <div class="track03-head">
+              <div class="track03-kicker"><span class="track03-dot"></span>第 04 期 · 气候推演 <span class="track03-soon">暂未开放</span></div>
+              <div class="track03-heading">
+                <h2 id="track04-title">洋流推演</h2>
+                <span class="track03-type track03-type--cyan">博弈类型 · 单人对系统 · 气候推演</span>
+              </div>
+              <p>暖流生云，寒流造盖，风机搬云，山脊分雨。九块大陆，每局二十秒，把气候推成你要的样子。</p>
+              <div class="track03-actions">
+                <span class="track03-count"><b>9</b><i>关 · 暂未开放</i></span>
+                <span class="track03-play is-disabled" aria-disabled="true">暂未开放</span>
+              </div>
+            </div>
+
+            <nav class="track03-rail" id="yl-track" aria-label="洋流推演九关">
+              <a class="track03-node" data-level="1" aria-disabled="true">
+                <span class="track03-no">01</span>
+                <span class="track03-diff starter">入门</span>
+                <span class="track03-name">让沙漠哭泣</span>
+                <span class="track03-tag">第一场雨</span>
+                <span class="track03-stars" data-stars="1">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="2" aria-disabled="true">
+                <span class="track03-no">02</span>
+                <span class="track03-diff easy">简单</span>
+                <span class="track03-name">不冻港</span>
+                <span class="track03-tag">暖流加温</span>
+                <span class="track03-stars" data-stars="2">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="3" aria-disabled="true">
+                <span class="track03-no">03</span>
+                <span class="track03-diff mid">进阶</span>
+                <span class="track03-name">葡萄园焚风</span>
+                <span class="track03-tag">一山两面</span>
+                <span class="track03-stars" data-stars="3">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="4" aria-disabled="true">
+                <span class="track03-no">04</span>
+                <span class="track03-diff hard">困难</span>
+                <span class="track03-name">冰火两重天</span>
+                <span class="track03-tag">岛的两岸</span>
+                <span class="track03-stars" data-stars="4">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="5" aria-disabled="true">
+                <span class="track03-no">05</span>
+                <span class="track03-diff hard">困难</span>
+                <span class="track03-name">内陆盆地</span>
+                <span class="track03-tag">二次抬升</span>
+                <span class="track03-stars" data-stars="5">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="6" aria-disabled="true">
+                <span class="track03-no">06</span>
+                <span class="track03-diff expert">极难</span>
+                <span class="track03-name">寒流刹车</span>
+                <span class="track03-tag">别刹死</span>
+                <span class="track03-stars" data-stars="6">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="7" aria-disabled="true">
+                <span class="track03-no">07</span>
+                <span class="track03-diff expert">极难</span>
+                <span class="track03-name">背风谷</span>
+                <span class="track03-tag">谷底回马枪</span>
+                <span class="track03-stars" data-stars="7">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="8" aria-disabled="true">
+                <span class="track03-no">08</span>
+                <span class="track03-diff hell">地狱</span>
+                <span class="track03-name">无风带</span>
+                <span class="track03-tag">自己造风</span>
+                <span class="track03-stars" data-stars="8">☆☆☆</span>
+              </a>
+              <a class="track03-node" data-level="9" aria-disabled="true">
+                <span class="track03-no">09</span>
+                <span class="track03-diff special">终局</span>
+                <span class="track03-name">三气候</span>
+                <span class="track03-tag">雨林·沙漠·雪</span>
+                <span class="track03-stars" data-stars="9">☆☆☆</span>
+              </a>
+            </nav>
+
+            <div class="track03-foot">
+              <span>第 04 期暂未开放，九块大陆先锁着。</span>
+              <span class="track03-line"></span>
+              <span class="track03-hint">入口暂未开放 · 上线后再开剖面</span>
+            </div>
+          </section>
+
+        </section>
+
+        <section class="upcoming" aria-labelledby="upcoming-title">
+          <div class="upcoming-head">
+            <div>
+              <div class="upcoming-kicker"><span></span>05–06 · 企划中</div>
+              <h2 id="upcoming-title">后面还排着两期</h2>
+            </div>
+            <p>先放上来，不装能玩。两期都暂未开放，上线再开门。</p>
+          </div>
+
+          <div class="upcoming-grid">
+            <article class="upcoming-card" aria-disabled="true" aria-label="第 05 期《重力交易》，暂未开放">
+              <span class="upcoming-big" aria-hidden="true">05</span>
+              <div class="upcoming-top">
+                <span class="upcoming-no">第 05 期</span>
+                <span class="soon-badge"><i></i>暂未开放</span>
+              </div>
+              <h3>重力交易</h3>
+              <div class="upcoming-type">博弈类型 · 待定</div>
+              <p class="upcoming-line">名字先占住，玩法还在打磨。</p>
+              <p class="upcoming-desc">这一期只摆了个位置，不端半成品。等规则跑通，再把入口打开。</p>
+              <ul class="upcoming-tags">
+                <li>玩法筹备中</li>
+              </ul>
+              <div class="upcoming-foot"><span>企划中</span><span>暂无入口</span></div>
+            </article>
+
+            <article class="upcoming-card" aria-disabled="true" aria-label="第 06 期《拓扑折纸》，暂未开放">
+              <span class="upcoming-big" aria-hidden="true">06</span>
+              <div class="upcoming-top">
+                <span class="upcoming-no">第 06 期</span>
+                <span class="soon-badge"><i></i>暂未开放</span>
+              </div>
+              <h3>拓扑折纸</h3>
+              <div class="upcoming-type">博弈类型 · 单人对系统 · 拓扑解谜</div>
+              <p class="upcoming-line">路是走出来的，也是折出来的。</p>
+              <p class="upcoming-desc">不能直接推小球，只能折纸。把断开的道路接上，把平坦的墙折成悬崖。</p>
+              <ul class="upcoming-tags">
+                <li>2D 拓扑解谜</li>
+                <li>折叠改路</li>
+                <li>限次折叠</li>
+              </ul>
+              <div class="upcoming-foot"><span>企划中</span><span>暂无入口</span></div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="home-foot">
+          <span>脑洞大开小游戏</span>
+          <i>每期一个脑洞，玩就完了。</i>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
