@@ -1,7 +1,7 @@
 {
   "name": "naodongdakai-games",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "脑洞大开小游戏合集 —— Vite + TypeScript 工程",
   "scripts": {
